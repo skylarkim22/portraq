@@ -20,8 +20,6 @@ export const AssetRow = memo(({ asset, onRatioChange, onRemove, onFillSlot }: As
   const { attributes, listeners, setNodeRef, transform, transition, isDragging } =
     useSortable({ id: asset.ticker });
 
-  const assetName = asset.name ?? asset.ticker;
-
   const ratioInput = useNumericTextInput({
     value: asset.ratio,
     onChange: (ratio) => onRatioChange(asset.ticker, ratio),
@@ -73,7 +71,7 @@ export const AssetRow = memo(({ asset, onRatioChange, onRemove, onFillSlot }: As
 
             <div className="min-w-0 flex-1">
               <div className="truncate text-xs font-extrabold text-foreground sm:whitespace-normal sm:wrap-anywhere sm:text-[15px]">
-                {assetName}
+                {asset.name}
               </div>
               <div className="wrap-anywhere text-xs text-muted-foreground">
                 {formatAssetTicker(asset.ticker, asset.isCustom)} · {asset.market ?? "KR"}
@@ -85,7 +83,7 @@ export const AssetRow = memo(({ asset, onRatioChange, onRemove, onFillSlot }: As
         <div className="flex items-center gap-1 sm:gap-3">
           <div className="flex shrink-0 items-center gap-1">
             <Input
-              aria-label={`${assetName} 비중`}
+              aria-label={asset.name ? `${asset.name} 비중` : "비중"}
               type="text"
               inputMode="decimal"
               value={ratioInput.text}
