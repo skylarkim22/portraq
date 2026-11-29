@@ -160,14 +160,14 @@ export const StockSearch = ({
                   className="flex w-full items-center gap-2 px-3 py-2 text-left transition-colors hover:bg-muted"
                 >
                   <span
-                    className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-bold text-white"
+                    className="hidden h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-bold text-white sm:flex"
                     style={{ backgroundColor: asset.color }}
                   >
                     {asset.name.slice(0, 1)}
                   </span>
                   <span className="min-w-0 flex-1">
-                    <span className="block truncate font-bold">{asset.name}</span>
-                    <span className="block text-sm text-muted-foreground">
+                    <span className="block truncate text-xs font-bold sm:text-base">{asset.name}</span>
+                    <span className="block wrap-anywhere text-xs text-muted-foreground sm:text-sm">
                       {formatAssetTicker(asset.ticker, asset.isCustom)} · {asset.market}
                     </span>
                   </span>
@@ -247,14 +247,14 @@ export const StockSearch = ({
                 className="flex w-full items-center gap-2 px-3 py-2 text-left transition-colors hover:bg-muted"
               >
                 <span
-                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-bold text-white"
+                  className="hidden h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-bold text-white sm:flex"
                   style={{ backgroundColor: asset.color }}
                 >
                   {asset.name.slice(0, 1)}
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span className="block truncate font-bold">{asset.name}</span>
-                  <span className="block text-sm text-muted-foreground">
+                  <span className="block truncate text-xs font-bold sm:text-base">{asset.name}</span>
+                  <span className="block wrap-anywhere text-xs text-muted-foreground sm:text-sm">
                     {asset.ticker} · {asset.market}
                   </span>
                 </span>
