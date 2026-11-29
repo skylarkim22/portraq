@@ -107,8 +107,8 @@ export const RebalancingGuide = ({ portfolioId }: RebalancingGuideProps) => {
   ]);
 
   const rows = useMemo(
-    () => deriveActionRows(actions, overrides, assets),
-    [actions, overrides, assets]
+    () => deriveActionRows(actions, overrides, assets, prices),
+    [actions, overrides, assets, prices]
   );
 
   const handleGoStep3 = () => {

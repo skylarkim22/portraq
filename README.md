@@ -83,7 +83,7 @@ pnpm storybook            # packages/ui 컴포넌트 문서 (Storybook)
    `AGENTS.md`에 정의된 파일 배치 규칙(`app/`은 라우팅 전담, `features/[feature]`는 `queries.ts`/`hooks.ts`/`components/` 계층, Query Key Factory 기반 TanStack Query 패턴)을 일관되게 따르며 기능을 구현했습니다.
 
 4. **완료 및 검증** (`/issue-complete`)
-   단위 테스트(Vitest) → 타입 체크 → 4개 전문 에이전트(스타일·보안·성능·아키텍처) 병렬 코드 리뷰 → 브라우저 검증 순으로 검증한 뒤, `Closes #N`을 포함한 PR을 `develop`으로 생성했습니다. 하나의 이슈가 하나의 PR로 이어지는 구조를 유지해 리뷰와 롤백 단위를 명확히 했습니다.
+   단위 테스트(Vitest) → 린트 및 의존성 경계 검사 → 타입 체크 → 전문 에이전트 순차 리뷰 및 결과 종합 → 브라우저 검증을 거친 뒤, `Closes #N`을 포함한 PR을 `develop`으로 생성했습니다. 하나의 이슈가 하나의 PR로 이어지는 구조를 유지해 리뷰와 롤백 단위를 명확히 했습니다.
 
 이 흐름과 브랜치·커밋·PR 컨벤션의 세부 규칙은 [`AGENTS.md`](AGENTS.md)에 정리되어 있습니다.
 
@@ -102,7 +102,7 @@ pnpm storybook            # packages/ui 컴포넌트 문서 (Storybook)
 
 **서브에이전트** (`.claude/agents/`)
 
-`/issue-complete`의 코드 리뷰 단계에서 아래 4개 리뷰 에이전트가 각자의 관점으로 병렬 리뷰하고, `review-synthesizer`가 결과를 종합해 머지 가능 여부를 판정합니다.
+`/issue-complete`의 코드 리뷰 단계에서 아래 4개 리뷰 에이전트가 표에 나열된 순서대로 각자의 관점에서 검토하고, `review-synthesizer`가 결과를 종합해 머지 가능 여부를 판정합니다.
 
 | 에이전트 | 역할 |
 |----------|------|
@@ -116,13 +116,13 @@ pnpm storybook            # packages/ui 컴포넌트 문서 (Storybook)
 
 ## 종가·배당 자동 배치
 
-`apps/web/vercel.json`에 등록된 Vercel Cron이 평일마다 보유 중인 종목의 확정 종가와 배당 정보를 자동으로 갱신합니다. GitHub Actions에서는 data.go.kr 접속이 차단되어 있어 실행 위치를 Vercel Cron으로 정했습니다.
+`apps/web/vercel.json`에 등록된 Vercel Cron이 보유 중인 종목의 확정 종가와 배당 정보를 자동으로 갱신합니다. 아래 실행 시각은 Vercel의 UTC 설정을 한국 시간(KST)으로 환산한 값입니다. GitHub Actions에서는 data.go.kr 접속이 차단되어 있어 실행 위치를 Vercel Cron으로 정했습니다.
 
 | 배치 | 실행 시각 (KST) | 데이터 소스 | 설명 |
 |------|------|------|------|
-| `fetch-kr-closing-prices` | 평일 09:30 | data.go.kr (공공데이터포털 금융위원회 시세정보) | 보유 중인 국내 종목의 확정 종가를 `asset_prices`에 upsert |
-| `fetch-us-closing-prices` | 평일 21:30 | Finnhub `/quote` | 보유 중인 미국 종목의 마지막 체결가를 확정 종가로 upsert |
-| `fetch-kr-stock-dividends` | 매일 22:00 | data.go.kr | 보유 중인 국내 종목의 배당 정보를 갱신 |
+| `fetch-kr-closing-prices` | 월~금 18:30 | data.go.kr (공공데이터포털 금융위원회 시세정보) | 보유 중인 국내 종목의 확정 종가를 `asset_prices`에 upsert |
+| `fetch-us-closing-prices` | 화~토 06:30 | Finnhub `/quote` | 보유 중인 미국 종목의 마지막 체결가를 확정 종가로 upsert |
+| `fetch-kr-stock-dividends` | 매일 07:00 | data.go.kr | 보유 중인 국내 종목의 배당 정보를 갱신 |
 
 각 배치는 `apps/web/src/app/api/cron/fetch-*/route.ts`에 구현되어 있으며, `CRON_SECRET`으로 인증하고 실패 시 Discord로 알림을 보냅니다. 로컬에서 수동 실행·dry-run이 필요하면 `scripts/fetch-kr-closing-prices.mjs`, `scripts/fetch-us-closing-prices.mjs`를 사용하세요.
 

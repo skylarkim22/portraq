@@ -21,10 +21,12 @@ export const RebalancingHoldingsRow = ({
   });
 
   return (
-    <Card className="flex items-center gap-3 border-none bg-muted/40 p-3.5">
-      <AssetColorBadge name={asset.name} ticker={asset.ticker} color={asset.color} />
+    <Card className="flex items-center gap-2 border-none bg-muted/40 p-2.5 sm:gap-3 sm:p-3.5">
+      <div className="hidden sm:contents">
+        <AssetColorBadge name={asset.name} ticker={asset.ticker} color={asset.color} />
+      </div>
       <div className="min-w-0 flex-1">
-        <div className="line-clamp-2 text-sm font-extrabold text-foreground">
+        <div className="truncate text-xs font-extrabold text-foreground sm:line-clamp-2 sm:whitespace-normal sm:text-sm">
           {asset.name ?? asset.ticker}
         </div>
         <div className="truncate text-xs text-muted-foreground">
@@ -40,7 +42,7 @@ export const RebalancingHoldingsRow = ({
           onFocus={sharesInput.handleFocus}
           onChange={(e) => sharesInput.handleChange(e.target.value)}
           onBlur={sharesInput.handleBlur}
-          className="h-9 w-20 text-center"
+          className="h-9 w-14 px-1 text-center text-xs sm:w-20 sm:px-3 sm:text-base md:text-sm"
         />
         <span className="text-sm font-semibold text-muted-foreground">
           주

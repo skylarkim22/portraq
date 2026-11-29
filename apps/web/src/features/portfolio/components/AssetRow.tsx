@@ -65,11 +65,13 @@ export const AssetRow = memo(({ asset, onRatioChange, onRemove, onFillSlot }: As
           </button>
         ) : (
           <>
-            <AssetColorBadge name={asset.name} ticker={asset.ticker} color={asset.color} />
+            <div className="hidden sm:contents">
+              <AssetColorBadge name={asset.name} ticker={asset.ticker} color={asset.color} />
+            </div>
 
             <div className="min-w-0 flex-1">
-              <div className="truncate text-[15px] font-extrabold text-foreground">
-                {asset.name ?? asset.ticker}
+              <div className="truncate text-xs font-extrabold text-foreground sm:text-[15px]">
+                {asset.name}
               </div>
               <div className="truncate text-xs text-muted-foreground">
                 {formatAssetTicker(asset.ticker, asset.isCustom)} · {asset.market ?? "KR"}
@@ -86,7 +88,7 @@ export const AssetRow = memo(({ asset, onRatioChange, onRemove, onFillSlot }: As
             onFocus={ratioInput.handleFocus}
             onChange={(e) => ratioInput.handleChange(e.target.value)}
             onBlur={ratioInput.handleBlur}
-            className="h-9 w-16 border-[#c7d5fd] bg-[#f0f4ff] text-center text-[15px] font-extrabold text-primary"
+            className="h-9 w-12 border-[#c7d5fd] bg-[#f0f4ff] px-1 text-center text-xs font-extrabold text-primary sm:w-16 sm:px-3 sm:text-[15px]"
           />
           <span className="text-sm font-bold text-muted-foreground">%</span>
         </div>

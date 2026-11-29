@@ -16,7 +16,7 @@ export const RebalancingHoldingsStep = ({
   onNext,
 }: RebalancingHoldingsStepProps) => {
   return (
-    <div className="flex flex-col gap-4 p-6">
+    <div className="flex flex-col gap-4 p-3 sm:p-6">
       <p className="text-[13px] leading-relaxed text-muted-foreground">
         현재 보유 중인 각 종목의 주수를 입력해 주세요. 보유하지 않은 종목은
         0으로 두면 됩니다.
