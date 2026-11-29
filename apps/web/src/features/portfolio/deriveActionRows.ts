@@ -1,4 +1,4 @@
-import type { ActionType, PortfolioAsset } from "@portraq/lib/types";
+import type { ActionType, Market, PortfolioAsset } from "@portraq/lib/types";
 import type { RebalancingAction } from "@portraq/lib/utils";
 
 export type RebalancingActionRow = {
@@ -10,6 +10,8 @@ export type RebalancingActionRow = {
   currentRatio: number;
   targetRatio: number;
   pricePerShare: number;
+  enteredPrice?: number;
+  market?: Market;
   quantity: number;
   action: ActionType;
   isCustom?: boolean;
@@ -24,7 +26,8 @@ const deriveAction = (quantity: number): ActionType => {
 export const deriveActionRows = (
   actions: RebalancingAction[],
   overrides: Record<string, number>,
-  assets: PortfolioAsset[]
+  assets: PortfolioAsset[],
+  prices: Record<string, number> = {},
 ): RebalancingActionRow[] => {
   const assetByTicker = new Map(assets.map((asset) => [asset.ticker, asset]));
 
@@ -50,6 +53,8 @@ export const deriveActionRows = (
       currentRatio: action.currentRatio,
       targetRatio: action.targetRatio,
       pricePerShare: action.pricePerShare,
+      enteredPrice: prices[action.ticker],
+      market: asset?.market,
       quantity,
       action: deriveAction(quantity),
     };
