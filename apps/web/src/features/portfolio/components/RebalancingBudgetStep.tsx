@@ -73,7 +73,7 @@ export const RebalancingBudgetStep = ({
   const totalAfterInvestment = totalCurrentValue + additionalBudget;
 
   return (
-    <div className="flex flex-col gap-5 p-6">
+    <div className="flex flex-col gap-5 p-3 sm:p-6">
       <p className="text-[13px] leading-relaxed text-muted-foreground">
         이번 달 투자금은 저비중 종목 매수에 우선 사용되며, 초과 비중 종목은
         괴리가 임계값 이상일 때만 매도로 계산됩니다.

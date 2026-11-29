@@ -31,7 +31,7 @@ export const RebalancingActionStep = ({
   const netRequired = totalBuyAmount - totalSellAmount;
 
   return (
-    <div className="flex flex-col gap-4 p-6">
+    <div className="flex flex-col gap-4 p-3 sm:p-6">
       <div className="grid grid-cols-3 gap-2 text-center">
         <div className="rounded-xl bg-buy-tint p-4">
           <ActionChip action="buy" className="mb-1.5" />

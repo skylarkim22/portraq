@@ -12,6 +12,13 @@ export const RebalancingActionRowCard = ({
   row,
   onQuantityChange,
 }: RebalancingActionRowCardProps) => {
+  const unitPrice = (row.enteredPrice ?? row.pricePerShare).toLocaleString(
+    "ko-KR",
+    {
+      style: "currency",
+      currency: row.enteredPrice !== undefined && row.market === "US" ? "USD" : "KRW",
+    },
+  );
   const ratioGap = row.currentRatio - row.targetRatio;
 
   const quantityInput = useNumericTextInput({
@@ -23,7 +30,7 @@ export const RebalancingActionRowCard = ({
 
   return (
     <Card
-      className={`flex items-center gap-3 p-3.5 ${
+      className={`flex items-center gap-2 p-2.5 sm:gap-3 sm:p-3.5 ${
         row.action === "buy"
           ? "border-buy-border bg-buy-tint"
           : row.action === "sell"
@@ -31,13 +38,18 @@ export const RebalancingActionRowCard = ({
             : ""
       }`}
     >
-      <AssetColorBadge name={row.name} ticker={row.ticker} color={row.color} />
+      <div className="hidden sm:contents">
+        <AssetColorBadge name={row.name} ticker={row.ticker} color={row.color} />
+      </div>
       <div className="min-w-0 flex-1">
-        <div className="line-clamp-2 text-sm font-extrabold text-foreground">
+        <div className="truncate text-xs font-extrabold text-foreground sm:line-clamp-2 sm:whitespace-normal sm:text-sm">
           {row.name}{" "}
           <span className="font-medium text-muted-foreground">
             {formatAssetTicker(row.ticker, row.isCustom)}
           </span>
+        </div>
+        <div className="text-xs text-muted-foreground">
+          주당 {unitPrice}
         </div>
         <div className="text-xs text-muted-foreground">
           현재 {row.currentShares.toFixed(1)}주 → 목표{" "}
@@ -65,7 +77,7 @@ export const RebalancingActionRowCard = ({
             onFocus={quantityInput.handleFocus}
             onChange={(e) => quantityInput.handleChange(e.target.value)}
             onBlur={quantityInput.handleBlur}
-            className="h-8 w-16 text-center text-xs font-bold"
+            className="h-8 w-12 px-1 text-center text-xs font-bold sm:w-16 sm:px-3"
           />
         </div>
         <div className="text-xs font-semibold text-muted-foreground">
