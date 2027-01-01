@@ -23,8 +23,8 @@
 //       그 소스만 건너뛰고 나머지로 계속 진행한다)
 //   5. 보유 티커를 맵에서 찾아 매칭되면 upsert 대상, 못 찾으면 누락 처리
 
-const DATA_GO_KR_BASE = "https://apis.data.go.kr/1160100/service";
-const ETF_ENDPOINT = `${DATA_GO_KR_BASE}/GetSecuritiesProductInfoService/getETFPriceInfo`;
+const DATA_GO_KR_BASE = "https://apis.data.go.kr/1160100";
+const ETF_ENDPOINT = `${DATA_GO_KR_BASE}/GetSecuritiesProductInfoService_V3/getETFPriceInfo_V3`;
 const STOCK_ENDPOINT = `${DATA_GO_KR_BASE}/GetStockSecuritiesInfoService/getStockPriceInfo`;
 const PAGE_SIZE = 1000; // 한 페이지당 조회 건수 — ETF(~1,160)·KR개별주식(~2,770) 모두 2페이지 이내로 커버
 const MAX_LOOKBACK_DAYS = 10; // 주말·공휴일을 감안해 기준일을 최대 며칠 전까지 거슬러 탐색할지
