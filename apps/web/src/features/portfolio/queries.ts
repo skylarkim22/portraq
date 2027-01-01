@@ -44,6 +44,11 @@ export type PortfolioSummary = {
   latestExecution: PortfolioCardExecutionSummary | null;
 };
 
+type LatestClosePrice = {
+  price: number;
+  date: string;
+};
+
 const summarizeExecution = (
   actions: ActionItem[]
 ): PortfolioCardExecutionSummary =>
@@ -62,7 +67,7 @@ const summarizeExecution = (
 // 있으면 그쪽을 우선한다 — 신규 추가돼 아직 배치가 못 돈 종목은 이 Map에
 // 없으므로 호출부에서 current_price로 폴백한다(#60).
 export const fetchLatestClosePrices = async (supabase: SupabaseClient, tickers: string[]) => {
-  const latestByTicker = new Map<string, number>();
+  const latestByTicker = new Map<string, LatestClosePrice>();
   if (tickers.length === 0) return latestByTicker;
 
   // asset_prices는 하루 1번만 배치로 갱신되는 공개 데이터라 서버 렌더링
@@ -80,7 +85,10 @@ export const fetchLatestClosePrices = async (supabase: SupabaseClient, tickers: 
 
   for (const row of data) {
     if (!latestByTicker.has(row.ticker)) {
-      latestByTicker.set(row.ticker, row.close_price);
+      latestByTicker.set(row.ticker, {
+        price: row.close_price,
+        date: row.price_date,
+      });
     }
   }
   return latestByTicker;
@@ -121,7 +129,8 @@ export const fetchPortfolioList = async (
           market: info.market as Market,
           ratio: asset.ratio,
           shares: asset.shares,
-          currentPrice: latestClosePrices.get(asset.asset_ticker ?? "") ?? asset.current_price,
+          currentPrice:
+            latestClosePrices.get(asset.asset_ticker ?? "")?.price ?? asset.current_price,
           color: info.color,
           isCustom: asset.custom_asset_id !== null,
         };
@@ -180,7 +189,10 @@ export const portfolioQueries = {
               color: info.color,
               ratio: row.ratio,
               shares: row.shares,
-              currentPrice: latestClosePrices.get(row.asset_ticker ?? "") ?? row.current_price,
+              currentPrice:
+                latestClosePrices.get(row.asset_ticker ?? "")?.price ?? row.current_price,
+              latestClosePrice: latestClosePrices.get(row.asset_ticker ?? "")?.price,
+              latestCloseDate: latestClosePrices.get(row.asset_ticker ?? "")?.date,
               order: row.sort_order,
               isCustom: row.custom_asset_id !== null,
             };
