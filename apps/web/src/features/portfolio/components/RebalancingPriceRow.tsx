@@ -7,6 +7,7 @@ type RebalancingPriceRowProps = {
   asset: PortfolioAsset;
   price: number;
   exchangeRate: number;
+  latestCloseDate?: string;
   onPriceChange: (ticker: string, price: number) => void;
 };
 
@@ -14,6 +15,7 @@ export const RebalancingPriceRow = ({
   asset,
   price,
   exchangeRate,
+  latestCloseDate,
   onPriceChange,
 }: RebalancingPriceRowProps) => {
   const market = asset.market ?? "KR";
@@ -64,6 +66,11 @@ export const RebalancingPriceRow = ({
           )}
         </div>
       </div>
+      {latestCloseDate && (
+        <div className="mt-1.5 text-right text-[11px] text-muted-foreground">
+          최근 종가 기준일 {latestCloseDate}
+        </div>
+      )}
       {market === "US" && (
         <div className="mt-1.5 text-right text-xs font-semibold text-muted-foreground">
           ={" "}
