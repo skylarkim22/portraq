@@ -31,6 +31,8 @@ export interface PortfolioAsset {
   market?: Market;
   color?: string;
   currentPrice?: number;
+  latestClosePrice?: number;
+  latestCloseDate?: string;
 }
 
 export interface Portfolio {

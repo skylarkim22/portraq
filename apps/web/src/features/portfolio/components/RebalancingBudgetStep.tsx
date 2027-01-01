@@ -196,6 +196,7 @@ export const RebalancingBudgetStep = ({
               asset={asset}
               price={prices[asset.ticker] ?? 0}
               exchangeRate={exchangeRate}
+              latestCloseDate={asset.latestCloseDate}
               onPriceChange={onPriceChange}
             />
           ))}

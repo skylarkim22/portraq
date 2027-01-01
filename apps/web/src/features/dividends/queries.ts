@@ -170,7 +170,9 @@ export const dividendQueries = {
               avgPrice: purchase.avgPrice,
             });
 
-            const currentPrice = holding.asset_ticker ? (latestClosePrices.get(holding.asset_ticker) ?? 0) : 0;
+            const currentPrice = holding.asset_ticker
+              ? (latestClosePrices.get(holding.asset_ticker)?.price ?? 0)
+              : 0;
             const dividendRecords = holding.asset_ticker
               ? (dividendRecordsByTicker.get(holding.asset_ticker) ?? [])
               : [];

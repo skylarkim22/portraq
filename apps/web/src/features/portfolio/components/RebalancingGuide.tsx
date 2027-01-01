@@ -30,7 +30,8 @@ type RebalancingGuideProps = {
 export const RebalancingGuide = ({ portfolioId }: RebalancingGuideProps) => {
   const router = useRouter();
   const { data: portfolio, isLoading, isError } = usePortfolio(portfolioId);
-  const { data: latestSnapshot } = useLatestSnapshot(portfolioId);
+  const { data: latestSnapshot, isLoading: isSnapshotLoading } =
+    useLatestSnapshot(portfolioId);
   const recordExecution = useRecordRebalancingExecution(portfolioId);
 
   const [hydrated, setHydrated] = useState(false);
@@ -53,7 +54,7 @@ export const RebalancingGuide = ({ portfolioId }: RebalancingGuideProps) => {
   );
 
   useEffect(() => {
-    if (portfolio && !hydrated) {
+    if (portfolio && !isSnapshotLoading && !hydrated) {
       const snapshotPriceByTicker = new Map(
         (latestSnapshot ?? []).map((s) => [s.ticker, s.pricePerShare])
       );
@@ -63,10 +64,11 @@ export const RebalancingGuide = ({ portfolioId }: RebalancingGuideProps) => {
         if (asset.isSlot) continue;
         initialHoldings[asset.ticker] = asset.shares;
         const snapshotPrice = snapshotPriceByTicker.get(asset.ticker);
-        // 스냅샷 가격은 원화 환산 기준으로 저장돼 있어 KR 종목만 그대로
-        // 프리필한다. US 종목은 당시 환율을 알 수 없어 재입력이 필요하다.
+        // 최신 종가는 종목 통화 기준이다. 스냅샷은 원화 기준이므로 국내
+        // 종목에만 폴백으로 사용한다.
         initialPrices[asset.ticker] =
-          asset.market !== "US" ? (snapshotPrice ?? 0) : 0;
+          asset.latestClosePrice ??
+          (asset.market !== "US" ? (snapshotPrice ?? 0) : 0);
       }
       // portfolio/latestSnapshot 로드가 끝나는 시점에 로컬 편집 상태를 최초
       // 1회만 시드하는 하이드레이션이라 setState-in-effect 경고를 의도적으로 무시한다.
@@ -76,7 +78,7 @@ export const RebalancingGuide = ({ portfolioId }: RebalancingGuideProps) => {
       setHydrated(true);
       /* eslint-enable react-hooks/set-state-in-effect */
     }
-  }, [portfolio, latestSnapshot, hydrated]);
+  }, [portfolio, latestSnapshot, isSnapshotLoading, hydrated]);
 
   const actions: RebalancingAction[] = useMemo(() => {
     if (step !== 3 || hasUndeterminedSlot) return [];
