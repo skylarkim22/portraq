@@ -30,7 +30,8 @@ type RebalancingGuideProps = {
 export const RebalancingGuide = ({ portfolioId }: RebalancingGuideProps) => {
   const router = useRouter();
   const { data: portfolio, isLoading, isError } = usePortfolio(portfolioId);
-  const { data: latestSnapshot } = useLatestSnapshot(portfolioId);
+  const { data: latestSnapshot, isLoading: isSnapshotLoading } =
+    useLatestSnapshot(portfolioId);
   const recordExecution = useRecordRebalancingExecution(portfolioId);
 
   const [hydrated, setHydrated] = useState(false);
@@ -53,7 +54,7 @@ export const RebalancingGuide = ({ portfolioId }: RebalancingGuideProps) => {
   );
 
   useEffect(() => {
-    if (portfolio && !hydrated) {
+    if (portfolio && !isSnapshotLoading && !hydrated) {
       const snapshotPriceByTicker = new Map(
         (latestSnapshot ?? []).map((s) => [s.ticker, s.pricePerShare])
       );
@@ -77,7 +78,7 @@ export const RebalancingGuide = ({ portfolioId }: RebalancingGuideProps) => {
       setHydrated(true);
       /* eslint-enable react-hooks/set-state-in-effect */
     }
-  }, [portfolio, latestSnapshot, hydrated]);
+  }, [portfolio, latestSnapshot, isSnapshotLoading, hydrated]);
 
   const actions: RebalancingAction[] = useMemo(() => {
     if (step !== 3 || hasUndeterminedSlot) return [];
