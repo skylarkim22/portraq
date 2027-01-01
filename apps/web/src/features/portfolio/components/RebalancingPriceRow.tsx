@@ -68,7 +68,7 @@ export const RebalancingPriceRow = ({
       </div>
       {latestCloseDate && (
         <div className="mt-1.5 text-right text-[11px] text-muted-foreground">
-          최근 종가 기준일 {latestCloseDate}
+          종가 기준일 {latestCloseDate}
         </div>
       )}
       {market === "US" && (
